@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Frame Studio</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Thai",sans-serif;background:#f5f7fb;color:#172033}.app{max-width:1400px;margin:auto;padding:28px}.header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px}.eyebrow{font-size:12px;letter-spacing:2px;color:#68758b;margin:0 0 6px}.header h1{margin:0;font-size:30px}.subtitle{margin:7px 0 0;color:#68758b}.workspace{display:grid;grid-template-columns:390px 1fr;gap:22px}.panel,.preview-area{background:#fff;border:1px solid #e5e9f1;border-radius:18px;box-shadow:0 8px 30px rgba(20,30,55,.06)}.panel{padding:22px}.step{display:flex;gap:12px;align-items:flex-start;margin:8px 0 14px}.step-number{width:34px;height:34px;border-radius:10px;background:#edf3ff;color:#2764e8;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}.step h2{font-size:16px;margin:2px 0 4px}.step p{font-size:12px;color:#7a8496;margin:0}.upload-box{border:1.5px dashed #b9c6dc;border-radius:14px;padding:24px 15px;text-align:center;display:flex;flex-direction:column;gap:5px;cursor:pointer;margin-bottom:22px}.upload-box:hover{border-color:#2764e8;background:#f8faff}.upload-icon{font-size:28px;color:#2764e8}.upload-box span{font-size:12px;color:#7a8496}.ratio-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}.ratio-btn,.frame-card,.secondary-btn,.download-btn,.ghost-btn{border:1px solid #dfe5ef;background:#fff;border-radius:11px;padding:11px;cursor:pointer}.ratio-btn{font-size:13px}.ratio-btn small{color:#7a8496}.ratio-btn.active,.frame-card.active{border-color:#2764e8;background:#f3f7ff}.frame-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}.frame-preview img{object-fit:cover}.frame-card{display:flex;flex-direction:column;gap:7px;align-items:center;font-size:12px}.frame-preview{width:100%;height:72px;border-radius:8px;background:#f1f3f7;display:grid;place-items:center;overflow:hidden}.frame-preview img{width:100%;height:100%;object-fit:contain}.simple-frame{border:6px solid #222;font-weight:700}.sliders label{display:flex;justify-content:space-between;font-size:12px;margin:12px 0 5px;color:#596579}.sliders input{width:100%}.preview-area{padding:18px;display:flex;flex-direction:column;min-height:700px}.preview-toolbar{display:flex;justify-content:space-between;color:#667085;font-size:13px;margin-bottom:14px}.canvas-wrap{flex:1;min-height:550px;background:#eef1f6;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.canvas-wrap canvas{max-width:100%;max-height:620px;width:auto;height:auto;box-shadow:0 12px 35px rgba(0,0,0,.15);background:#fff}.empty-state{position:absolute;text-align:center;color:#7b8698}.empty-icon{font-size:40px;color:#aab5c8}.empty-state h3{margin:6px 0;font-size:17px}.empty-state p{margin:0;font-size:12px}.bottom-bar{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;margin-top:16px}.bottom-bar #counter{text-align:center;color:#697586;font-size:13px}.secondary-btn{padding:12px 15px}.download-btn{padding:12px 20px;background:#1769e0;color:#fff;border-color:#1769e0;font-weight:700}.download-btn:disabled,.secondary-btn:disabled{opacity:.45;cursor:not-allowed}.ghost-btn{padding:10px 14px;color:#5e687a}.status{font-size:12px;color:#667085;margin-top:8px;min-height:16px}@media(max-width:900px){.workspace{grid-template-columns:1fr}.preview-area{min-height:650px}.bottom-bar{grid-template-columns:1fr 1fr}.bottom-bar #counter{grid-column:1/-1;grid-row:1}.download-btn{grid-column:1/-1}.header{gap:15px}.header h1{font-size:24px}}
+  </style>
+<link rel="preload" as="image" href="frames/story-ver-1.png"><link rel="preload" as="image" href="frames/story-ver-2.png">
+</head>
+<body>
+<main class="app">
+  <header class="header">
+    <div><p class="eyebrow">PHOTO FRAME STUDIO</p><h1>ใส่กรอบรูปอัตโนมัติ</h1><p class="subtitle">อัปโหลดรูป เลือกกรอบ แล้วดาวน์โหลดได้ทันที</p></div>
+    <button id="clearBtn" class="ghost-btn">ล้างทั้งหมด</button>
+  </header>
+
+  <section class="workspace">
+    <aside class="panel controls">
+      <div class="step"><span class="step-number">01</span><div><h2>อัปโหลดรูป</h2><p>รองรับ JPG, PNG และ WebP</p></div></div>
+      <label class="upload-box" for="fileInput"><span class="upload-icon">＋</span><strong>เลือกไฟล์รูปภาพ</strong><span>หรือคลิกที่นี่เพื่ออัปโหลด</span></label>
+      <input id="fileInput" type="file" accept="image/*" multiple hidden>
+
+      <div class="step"><span class="step-number">02</span><div><h2>เลือกขนาด</h2><p>กำหนดสัดส่วนสำหรับงานของคุณ</p></div></div>
+      <div class="ratio-grid">
+        <button class="ratio-btn active" data-ratio="story">IG Story<br><small>1080 × 1920</small></button>
+        <button class="ratio-btn" data-ratio="square">Square<br><small>1080 × 1080</small></button>
+        <button class="ratio-btn" data-ratio="portrait">Portrait<br><small>1080 × 1350</small></button>
+        <button class="ratio-btn" data-ratio="landscape">Landscape<br><small>1920 × 1080</small></button>
+      </div>
+
+      <div class="step"><span class="step-number">03</span><div><h2>เลือกกรอบ</h2><p>เพิ่มกรอบ PNG โปร่งใสของคุณเองได้</p></div></div>
+      <div class="frame-list">
+        <button class="frame-card active" data-frame="none"><span class="frame-preview none-frame">ไม่มีกรอบ</span><span>ไม่มีกรอบ</span></button>
+        <button class="frame-card" data-frame="simple"><span class="frame-preview simple-frame">FRAME</span><span>Simple</span></button>
+        <button class="frame-card" data-frame="story2"><span class="frame-preview"><img src="frames/story-ver-2.png" alt="Story Ver 2" loading="eager" decoding="async"></span><span>Story Ver 2</span></button>
+        <button class="frame-card" data-frame="post2"><span class="frame-preview"><img src="frames/post-ver-2.png" alt="Post Ver 2"></span><span>Post Ver 2</span></button>
+        <button class="frame-card" data-frame="story1"><span class="frame-preview"><img src="frames/story-ver-1.png" alt="Story Ver 1" loading="eager" decoding="async"></span><span>Story Ver 1</span></button>
+        <button class="frame-card" data-frame="post1"><span class="frame-preview"><img src="frames/post-ver-1.png" alt="Post Ver 1"></span><span>Post Ver 1</span></button>
+        <label class="frame-card custom-frame"><span class="frame-preview upload-frame">＋</span><span>อัปโหลดกรอบ</span><input id="frameInput" type="file" accept="image/png,image/webp" hidden></label>
+      </div>
+
+      <div class="step"><span class="step-number">04</span><div><h2>การจัดวาง</h2><p>ปรับตำแหน่งรูปภาพในกรอบ</p></div></div>
+      <div class="sliders">
+        <label>Zoom <output id="zoomValue">100%</output></label><input id="zoom" type="range" min="50" max="180" value="100">
+        <label>แนวนอน <output id="xValue">0</output></label><input id="posX" type="range" min="-50" max="50" value="0">
+        <label>แนวตั้ง <output id="yValue">0</output></label><input id="posY" type="range" min="-50" max="50" value="0">
+      </div>
+      <div id="status" class="status"></div>
+    </aside>
+
+    <section class="preview-area">
+      <div class="preview-toolbar"><span id="fileCount">ยังไม่ได้เลือกรูป</span><span id="sizeLabel">1080 × 1920</span></div>
+      <div class="canvas-wrap">
+        <canvas id="canvas" width="1080" height="1920"></canvas>
+        <div id="emptyState" class="empty-state"><div class="empty-icon">＋</div><h3>เริ่มต้นด้วยการอัปโหลดรูป</h3><p>รูปของคุณจะแสดงตัวอย่างตรงนี้</p></div>
+      </div>
+      <div class="bottom-bar">
+        <button id="prevBtn" class="secondary-btn" disabled>← ก่อนหน้า</button>
+        <span id="counter">0 / 0</span>
+        <button id="nextBtn" class="secondary-btn" disabled>ถัดไป →</button>
+        <button id="downloadBtn" class="download-btn" disabled>ดาวน์โหลด PNG</button>
+      </div>
+    </section>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const canvas = $('canvas'), ctx = canvas.getContext('2d');
+  const fileInput = $('fileInput'), frameInput = $('frameInput');
+  const downloadBtn = $('downloadBtn'), emptyState = $('emptyState');
+  const sizes = {
+    story:[1080,1920], square:[1080,1080], portrait:[1080,1350], landscape:[1920,1080]
+  };
+  let images = [], current = 0, ratio = 'story', frame = 'none', customFrame = null, frameAssets = {};
+  let settings = { zoom:100, x:0, y:0 };
+
+  function setStatus(msg='') { $('status').textContent = msg; }
+  function updateCanvasSize() {
+    const [w,h] = sizes[ratio]; canvas.width=w; canvas.height=h;
+    $('sizeLabel').textContent = `${w} × ${h}`;
+  }
+  function loadImage(file) {
+    return new Promise((resolve,reject) => {
+      const url = URL.createObjectURL(file), img = new Image();
+      img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('โหลดรูปไม่สำเร็จ')); };
+      img.src = url;
+    });
+  }
+  function drawCover(img) {
+    const cw=canvas.width, ch=canvas.height;
+    const base=Math.max(cw/img.naturalWidth, ch/img.naturalHeight);
+    const scale=base*(settings.zoom/100);
+    const w=img.naturalWidth*scale, h=img.naturalHeight*scale;
+    const x=(cw-w)/2 + (settings.x/100)*cw;
+    const y=(ch-h)/2 + (settings.y/100)*ch;
+    ctx.drawImage(img,x,y,w,h);
+  }
+  function drawFrame() {
+    if(frame==='simple') {
+      const border=Math.max(10, Math.round(Math.min(canvas.width,canvas.height)*0.018));
+      ctx.save(); ctx.strokeStyle='#111'; ctx.lineWidth=border; ctx.strokeRect(border/2,border/2,canvas.width-border,canvas.height-border); ctx.restore();
+    } else if(frame==='custom' && customFrame) {
+      ctx.drawImage(customFrame,0,0,canvas.width,canvas.height);
+    } else if(frameAssets[frame]) {
+      ctx.drawImage(frameAssets[frame],0,0,canvas.width,canvas.height);
+    }
+  }
+  function loadFrameAssets() {
+    const sources = {
+      story2: "frames/story-ver-2.png",
+      post2: "frames/post-ver-2.png",
+      story1: "frames/story-ver-1.png",
+      post1: "frames/post-ver-1.png"
+    };
+    return Promise.all(Object.entries(sources).map(([key, src]) => new Promise((resolve) => {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = () => { frameAssets[key] = img; resolve(); };
+      img.onerror = () => resolve();
+      img.src = src;
+    })));
+  }
+
+  function render() {
+    updateCanvasSize();
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    if(!images.length) { emptyState.style.display='block'; downloadBtn.disabled=true; return; }
+    emptyState.style.display='none';
+    drawCover(images[current]); drawFrame();
+    downloadBtn.disabled=false;
+    $('counter').textContent=`${current+1} / ${images.length}`;
+    $('fileCount').textContent=`เลือกรูปแล้ว ${images.length} รูป`;
+    $('prevBtn').disabled=current===0; $('nextBtn').disabled=current===images.length-1;
+    $('zoomValue').textContent=settings.zoom+'%'; $('xValue').textContent=settings.x; $('yValue').textContent=settings.y;
+  }
+
+  fileInput.addEventListener('change', async e => {
+    const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));
+    if(!files.length) return;
+    setStatus('กำลังโหลดรูป...');
+    try { images=await Promise.all(files.map(loadImage)); current=0; settings={zoom:100,x:0,y:0}; $('zoom').value=100; $('posX').value=0; $('posY').value=0; render(); setStatus('พร้อมดาวน์โหลด'); }
+    catch(err) { setStatus(err.message); }
+  });
+
+  frameInput.addEventListener('change', async e => {
+    const file=e.target.files?.[0]; if(!file) return;
+    try { customFrame=await loadImage(file); frame='custom'; document.querySelectorAll('.frame-card').forEach(b=>b.classList.remove('active')); document.querySelector('.custom-frame').classList.add('active'); render(); }
+    catch(err) { setStatus('โหลดกรอบไม่สำเร็จ'); }
+  });
+
+  document.querySelectorAll('.ratio-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.ratio-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); ratio=btn.dataset.ratio; render();
+  }));
+  document.querySelectorAll('.frame-card[data-frame]').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.frame-card').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); frame=btn.dataset.frame; render();
+  }));
+  $('zoom').addEventListener('input',e=>{settings.zoom=+e.target.value;render()});
+  $('posX').addEventListener('input',e=>{settings.x=+e.target.value;render()});
+  $('posY').addEventListener('input',e=>{settings.y=+e.target.value;render()});
+  $('prevBtn').addEventListener('click',()=>{if(current>0){current--;render()}});
+  $('nextBtn').addEventListener('click',()=>{if(current<images.length-1){current++;render()}});
+
+  // FIX: reliably export the current canvas as a real PNG file and trigger the browser download.
+  downloadBtn.addEventListener('click', () => {
+    if(!images.length) return;
+    setStatus('กำลังเตรียมไฟล์ PNG...');
+    canvas.toBlob(blob => {
+      if(!blob) { setStatus('ไม่สามารถสร้างไฟล์ PNG ได้'); return; }
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      const name=`photo-frame-${String(current+1).padStart(2,'0')}.png`;
+      a.href=url; a.download=name; a.style.display='none';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+      setStatus(`ดาวน์โหลด ${name} เรียบร้อยแล้ว`);
+    }, 'image/png');
+  });
+
+  $('clearBtn').addEventListener('click',()=>{
+    images=[];current=0;fileInput.value='';frameInput.value='';customFrame=null;frame='none';settings={zoom:100,x:0,y:0};$('zoom').value=100;$('posX').value=0;$('posY').value=0;
+    document.querySelectorAll('.frame-card').forEach(b=>b.classList.remove('active')); document.querySelector('.frame-card[data-frame="none"]').classList.add('active'); render(); setStatus('');
+  });
+  updateCanvasSize(); loadFrameAssets().then(render);
+})();
+</script>
+</body>
+</html>
